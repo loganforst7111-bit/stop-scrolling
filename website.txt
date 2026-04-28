@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickBrief</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+    }
+    header {
+      padding: 20px;
+      background: #020617;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .filters {
+      padding: 15px;
+      text-align: center;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      background: #1e293b;
+      color: white;
+      border-radius: 5px;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #334155;
+    }
+    .active {
+      background: #38bdf8;
+      color: black;
+    }
+    .card {
+      background: #1e293b;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .summary {
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<header>? QuickBrief — News in 30 Seconds</header>
+
+<div class="filters">
+  <button onclick="setFilter(event, 'all')" class="active">All</button>
+  <button onclick="setFilter(event, 'ai')">AI</button>
+  <button onclick="setFilter(event, 'finance')">Finance</button>
+  <button onclick="setFilter(event, 'politics')">Politics</button>
+</div>
+
+<div id="feed"></div>
+
+<script>
+const data = [
+  {
+    category: "ai",
+    title: "AI is replacing entry-level jobs",
+    summary: "Companies are increasingly using AI tools to automate basic tasks. This reduces the need for entry-level workers. However, it creates demand for AI-skilled roles. Experts suggest learning AI tools to stay competitive. The job market is shifting, not shrinking."
+  },
+  {
+    category: "finance",
+    title: "Stocks dip this week",
+    summary: "The stock market saw a slight decline this week. Investors are reacting to inflation concerns. Tech stocks were hit the hardest. Analysts expect short-term volatility. Long-term outlook remains stable."
+  },
+  {
+    category: "politics",
+    title: "New policy announced",
+    summary: "The government introduced a new economic policy. It aims to reduce inflation and boost growth. Critics argue it may increase taxes. Supporters say it stabilizes markets. Implementation starts next quarter."
+  }
+];
+
+let currentFilter = "all";
+
+function setFilter(e, filter) {
+  currentFilter = filter;
+
+  document.querySelectorAll("button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  e.target.classList.add("active");
+
+  render();
+}
+
+function render() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  const filtered = currentFilter === "all"
+    ? data
+    : data.filter(item => item.category === currentFilter);
+
+  if (filtered.length === 0) {
+    feed.innerHTML = "<p style='text-align:center;'>No articles found.</p>";
+    return;
+  }
+
+  filtered.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div class="title">${item.title}</div>
+      <div class="summary">${item.summary}</div>
+    `;
+    feed.appendChild(div);
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
